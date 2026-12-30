@@ -1,0 +1,21 @@
+{
+  "info": { "name": "Lost and Found API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    { "name": "GET Items", "request": { "method": "GET", "url": "http://localhost:3000/api/items" } },
+    { "name": "GET Items Filter", "request": { "method": "GET", "url": "http://localhost:3000/api/items?search=bag&category=bag&status=lost&page=1&limit=10" } },
+    { "name": "GET Item by ID", "request": { "method": "GET", "url": "http://localhost:3000/api/items/1" } },
+    { "name": "POST Item", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"title\":\"Umbrella\",\"category\":\"accessories\",\"status\":\"found\",\"vehicle_id\":1,\"location\":\"Van - Market Stop\",\"description\":\"Blue umbrella\",\"reporter_name\":\"Maria Santos\",\"contact_info\":\"09180000000\"}" }, "url": "http://localhost:3000/api/items" } },
+    { "name": "PUT Item", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"status\":\"claimed\"}" }, "url": "http://localhost:3000/api/items/1" } },
+    { "name": "DELETE Item", "request": { "method": "DELETE", "url": "http://localhost:3000/api/items/1" } },
+    { "name": "GET Claims", "request": { "method": "GET", "url": "http://localhost:3000/api/claims" } },
+    { "name": "POST Claim", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"item_id\":1,\"claimant_name\":\"Pedro Reyes\",\"contact_info\":\"09190000000\",\"proof\":\"Keychain\"}" }, "url": "http://localhost:3000/api/claims" } },
+    { "name": "PATCH Claim", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"status\":\"approved\"}" }, "url": "http://localhost:3000/api/claims/1" } },
+    { "name": "DELETE Claim", "request": { "method": "DELETE", "url": "http://localhost:3000/api/claims/1" } },
+    { "name": "GET Vehicles", "request": { "method": "GET", "url": "http://localhost:3000/api/vehicles" } },
+    { "name": "POST Vehicle", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"vehicle_type\":\"Bus\",\"plate_number\":\"ABC-1234\",\"route_name\":\"Main Terminal - Downtown\"}" }, "url": "http://localhost:3000/api/vehicles" } },
+    { "name": "PUT Vehicle", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"route_name\":\"Terminal - Market Loop\"}" }, "url": "http://localhost:3000/api/vehicles/1" } },
+    { "name": "DELETE Vehicle", "request": { "method": "DELETE", "url": "http://localhost:3000/api/vehicles/1" } },
+    { "name": "404 Test", "request": { "method": "GET", "url": "http://localhost:3000/api/items/999999" } },
+    { "name": "400 Test", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "http://localhost:3000/api/items" } }
+  ]
+}
